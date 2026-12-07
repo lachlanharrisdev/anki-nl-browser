@@ -1,0 +1,13 @@
+{
+  "name": "Natural Language Browser",
+  "package": "anki-nl-browser",
+  "version": "0.1.0",
+  "mod": 0,
+  "author": "Lachlan Harris",
+  "description": "Converts natural language in the browser and filter fields to exact filters and tags.",
+  "homepage": "https://github.com/lachlanharrisdev/anki-nl-browser",
+  "min_point_version": 54,
+  "max_point_version": 0,
+  "branch_index": 0,
+  "conflicts": []
+}

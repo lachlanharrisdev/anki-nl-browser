@@ -2,7 +2,7 @@
 # Project Settings
 # -----------------------------------------------------------------------------
 PROJECT_NAME           = "Anki Natural Language Browser"
-PROJECT_NUMBER         = "0.0.0"
+PROJECT_NUMBER         = "0.1.0"
 PROJECT_BRIEF          = "An Anki add-on that converts natural language in the browser and filter fields to exact filters and tags"
 OUTPUT_DIRECTORY       = "docs_build"
 CREATE_SUBDIRS         = NO
