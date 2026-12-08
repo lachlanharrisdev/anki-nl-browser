@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
-##
-# @file __init__.py
-# @brief Anki add-on entry point
+## @file __init__.py
+#  @brief Anki add-on entry point
 #
-# @author Lachlan Harris
-# @date 2026-12-07
+#  @author Lachlan Harris
+#  @date 2026-12-08
 
 import sys
 from pathlib import Path

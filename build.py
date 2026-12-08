@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-##
-# @file build.py
-# @brief Build script for creating .ankiaddon package.
 #
-# This script:
-# 1. cleans `__pycache__/` directories
-# 2. creates a `.ankiaddon` zip file with proper structure
-# 3. names the file based on version in `manifest.json`
+## @file build.py
+#  @brief Build script for creating .ankiaddon package.
 #
-# @author Lachlan Harris
-# @date 2026-12-07
+#  This script:
+#  1. cleans `__pycache__/` directories
+#  2. creates a `.ankiaddon` zip file with proper structure
+#  3. names the file based on version in `manifest.json`
+#
+#  @author Lachlan Harris
+#  @date 2026-12-08
 
 import json
 import shutil
@@ -19,9 +19,24 @@ from pathlib import Path
 INCLUDE_FILES = [
     "__init__.py",
     "manifest.json",
+    "src",
     "README.md",
     "LICENSE.txt",
 ]
+
+
+def add_path_to_zip(zf: zipfile.ZipFile, root_dir: Path, item_name: str) -> None:
+    target = root_dir / item_name
+    if not target.exists():
+        print(f"  Warning: {item_name} not found, skipping")
+        return
+
+    if target.is_file():
+        zf.write(target, target.relative_to(root_dir).as_posix())
+    elif target.is_dir():
+        for file_path in sorted(target.rglob("*")):
+            if file_path.is_file() and "__pycache__" not in file_path.parts:
+                zf.write(file_path, file_path.relative_to(root_dir).as_posix())
 
 
 def clean_pycache(root_dir: Path) -> None:
@@ -66,12 +81,7 @@ def create_ankiaddon(root_dir: Path, output_dir: Path, version: str, package_nam
 
     with zipfile.ZipFile(output_file, "w", zipfile.ZIP_DEFLATED) as zf:
         for file_name in INCLUDE_FILES:
-            file_path = root_dir / file_name
-            if file_path.exists():
-                print(f"  Adding {file_name}")
-                zf.write(file_path, file_name)
-            else:
-                print(f"  Warning: {file_name} not found, skipping")
+            add_path_to_zip(zf, root_dir, file_name)
 
     return output_file
 
